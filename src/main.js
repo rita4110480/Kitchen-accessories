@@ -1,5 +1,11 @@
-// Тут пиши JavaScript свого домашнього завдання.
-// Додаткові модулі створюй поруч у src/ і імпортуй їх сюди:
-//   import { something } from './something.js';
+import { fetchKitchenProducts } from "./products-api";
+import { renderProducts, showError } from "./render-functions";
 
-console.log('Шаблон готовий. Можна писати код 🚀');
+const loadBtn = document.querySelector('.load-btn');
+
+
+loadBtn.addEventListener('click', () => {
+    fetchKitchenProducts()
+        .then((response) => renderProducts(response.data.products))
+        .catch(() => showError("Could not load products. Try again later."));
+});
